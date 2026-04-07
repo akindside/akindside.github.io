@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>akindside — cybersecurity & networking</title>
+  <meta name="description" content="Penetration tester in training. Networking enthusiast. CS educator. Based in Algeria." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy-950: #050d1a;
+      --navy-900: #080f20;
+      --navy-800: #0d1835;
+      --navy-700: #142048;
+      --navy-600: #1c2d5e;
+      --accent:   #4a9eff;
+      --accent-2: #7ec8ff;
+      --accent-dim: rgba(74,158,255,0.12);
+      --white:    #f0f4ff;
+      --white-70: rgba(240,244,255,0.7);
+      --white-40: rgba(240,244,255,0.4);
+      --white-15: rgba(240,244,255,0.15);
+      --white-07: rgba(240,244,255,0.07);
+      --white-04: rgba(240,244,255,0.04);
+      --green:    #3dffa0;
+      --green-dim: rgba(61,255,160,0.1);
+      --coral:    #ff6b6b;
+      --coral-dim: rgba(255,107,107,0.1);
+      --mono: 'DM Mono', monospace;
+      --display: 'Syne', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--navy-950);
+      color: var(--white);
+      font-family: var(--mono);
+      font-size: 14px;
+      line-height: 1.7;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(74,158,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(74,158,255,0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      height: 56px;
+      background: rgba(5,13,26,0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--white-07);
+    }
+    .nav-brand {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+      color: var(--white);
+      text-decoration: none;
+    }
+    .nav-brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--white-40);
+      text-decoration: none;
+      letter-spacing: 0.06em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* MAIN */
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 40px 80px;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 80px 0 72px;
+      border-bottom: 1px solid var(--white-07);
+    }
+    .hero-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      color: var(--green);
+      letter-spacing: 0.08em;
+      margin-bottom: 28px;
+    }
+    .hero-status::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity:1; transform:scale(1); }
+      50%      { opacity:0.5; transform:scale(0.8); }
+    }
+    .hero h1 {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: clamp(36px, 6vw, 56px);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: var(--white);
+      margin-bottom: 20px;
+    }
+    .hero h1 em { font-style: normal; color: var(--accent); }
+    .hero-sub {
+      font-size: 13px;
+      color: var(--white-70);
+      max-width: 460px;
+      line-height: 1.75;
+      margin-bottom: 32px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      padding: 10px 20px;
+      border-radius: 4px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--navy-950);
+      font-weight: 500;
+      border: 1px solid var(--accent);
+    }
+    .btn-primary:hover { background: var(--accent-2); border-color: var(--accent-2); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--white-70);
+      border: 1px solid var(--white-15);
+    }
+    .btn-ghost:hover { border-color: var(--white-40); color: var(--white); }
+    .skill-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      font-family: var(--mono);
+      font-size: 10px;
+      padding: 4px 10px;
+      border-radius: 3px;
+      border: 1px solid var(--white-15);
+      color: var(--white-40);
+      letter-spacing: 0.04em;
+      transition: all 0.15s;
+    }
+    .pill:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* SECTIONS */
+    .section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--white-07);
+    }
+    .section:last-child { border-bottom: none; }
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+    .section-num {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+    }
+    .section-title {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 22px;
+      letter-spacing: -0.02em;
+      color: var(--white);
+    }
+    .section-line { flex: 1; height: 1px; background: var(--white-07); }
+
+    /* PROJECTS */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--white-07);
+      border: 1px solid var(--white-07);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .project-card {
+      background: var(--navy-900);
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      transition: background 0.2s;
+    }
+    .project-card:hover { background: var(--navy-800); }
+
+    /* photo slideshow */
+    .project-photo-wrap {
+      position: relative;
+      width: 100%;
+      height: 160px;
+      overflow: hidden;
+      background: var(--navy-800);
+      flex-shrink: 0;
+    }
+    .project-photo-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 40%, var(--navy-900) 100%);
+      z-index: 1;
+      pointer-events: none;
+      transition: background 0.2s;
+    }
+    .project-card:hover .project-photo-wrap::after {
+      background: linear-gradient(to bottom, transparent 40%, var(--navy-800) 100%);
+    }
+    .slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 0.7s ease;
+    }
+    .slide.active { opacity: 1; }
+
+    .p1-s1 { background-image: url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600&q=80'); }
+    .p1-s2 { background-image: url('https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=600&q=80'); }
+    .p1-s3 { background-image: url('https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80'); }
+    .p2-s1 { background-image: url('https://images.unsplash.com/photo-1510511459019-5dda7724fd87?w=600&q=80'); }
+    .p2-s2 { background-image: url('https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=600&q=80'); }
+    .p2-s3 { background-image: url('https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=600&q=80'); }
+    .p3-s1 { background-image: url('https://images.unsplash.com/photo-1551703599-6b3e8379aa8c?w=600&q=80'); }
+    .p3-s2 { background-image: url('https://images.unsplash.com/photo-1573164574511-73c773193279?w=600&q=80'); }
+    .p3-s3 { background-image: url('https://images.unsplash.com/photo-1484557985045-edf25e08da73?w=600&q=80'); }
+    .p4-s1 { background-image: url('https://images.unsplash.com/photo-1504639725590-34d0984388bd?w=600&q=80'); }
+    .p4-s2 { background-image: url('https://images.unsplash.com/photo-1563986768494-4dee2763ff3f?w=600&q=80'); }
+    .p4-s3 { background-image: url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=600&q=80'); }
+
+    .slide-dots {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 5px;
+      z-index: 2;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .project-card:hover .slide-dots { opacity: 1; }
+    .slide-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--white-40);
+      transition: background 0.2s;
+    }
+    .slide-dot.active { background: var(--white); }
+
+    .project-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .project-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .badge {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      padding: 3px 8px;
+      border-radius: 2px;
+      font-weight: 500;
+    }
+    .badge-net { background: var(--green-dim); color: var(--green); border: 1px solid rgba(61,255,160,0.2); }
+    .badge-sec { background: var(--coral-dim); color: var(--coral); border: 1px solid rgba(255,107,107,0.2); }
+    .project-arrow {
+      font-size: 14px;
+      color: var(--white-15);
+      transition: color 0.2s, transform 0.2s;
+    }
+    .project-card:hover .project-arrow { color: var(--accent); transform: translate(2px,-2px); }
+    .project-card h3 {
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--white);
+      letter-spacing: -0.01em;
+    }
+    .project-card p { font-size: 12px; color: var(--white-40); line-height: 1.65; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 8px; }
+    .tag { font-size: 9px; color: var(--white-15); letter-spacing: 0.05em; font-family: var(--mono); }
+    .tag::before { content: '#'; color: var(--accent); opacity: 0.5; }
+
+    /* CONTENT */
+    .content-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .content-card {
+      background: var(--white-04);
+      border: 1px solid var(--white-07);
+      border-radius: 6px;
+      padding: 24px;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .content-card:hover { border-color: var(--white-15); background: var(--white-07); }
+    .content-icon {
+      width: 36px; height: 36px;
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+    }
+    .icon-yt  { background: rgba(255,80,80,0.12); border: 1px solid rgba(255,80,80,0.2); }
+    .icon-pod { background: var(--accent-dim); border: 1px solid rgba(74,158,255,0.2); }
+    .content-card h3 {
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--white);
+      letter-spacing: -0.01em;
+    }
+    .content-card p { font-size: 12px; color: var(--white-40); line-height: 1.65; flex: 1; }
+    .content-link { font-size: 10px; color: var(--accent); letter-spacing: 0.06em; font-family: var(--mono); }
+    .coming-soon {
+      font-size: 9px;
+      color: var(--white-15);
+      letter-spacing: 0.1em;
+      background: var(--white-04);
+      border: 1px solid var(--white-07);
+      padding: 2px 7px;
+      border-radius: 2px;
+      display: inline-block;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
+    /* OUTSIDE WORK */
+    .outside-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .outside-card {
+      border: 1px solid var(--white-07);
+      border-radius: 6px;
+      padding: 24px;
+      background: var(--white-04);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .outside-icon {
+      width: 36px; height: 36px;
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 17px;
+    }
+    .icon-train { background: rgba(255,107,107,0.1); border: 1px solid rgba(255,107,107,0.2); }
+    .icon-book  { background: rgba(74,158,255,0.1);  border: 1px solid rgba(74,158,255,0.2); }
+    .outside-card h3 {
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--white);
+      letter-spacing: -0.01em;
+    }
+    .outside-card p { font-size: 12px; color: var(--white-40); line-height: 1.75; }
+
+    /* ABOUT */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1px;
+      background: var(--white-07);
+      border: 1px solid var(--white-07);
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 32px;
+    }
+    .about-cell { background: var(--navy-900); padding: 20px; }
+    .about-cell-label { font-size: 9px; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 6px; }
+    .about-cell-val { font-family: var(--display); font-weight: 600; font-size: 14px; color: var(--white); }
+    .about-bio { font-size: 13px; color: var(--white-40); line-height: 1.85; max-width: 560px; }
+
+    /* FOOTER */
+    footer {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 40px;
+      border-top: 1px solid var(--white-07);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .footer-brand { font-family: var(--display); font-weight: 700; font-size: 13px; color: var(--white-40); }
+    .footer-brand span { color: var(--accent); }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a {
+      font-size: 11px;
+      color: var(--white-15);
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      transition: color 0.15s;
+    }
+    .footer-links a:hover { color: var(--accent); }
+
+    /* FADE-IN */
+    .hero > * { animation: fadeIn 0.6s ease forwards; opacity: 0; }
+    .hero > *:nth-child(1) { animation-delay: 0.05s; }
+    .hero > *:nth-child(2) { animation-delay: 0.15s; }
+    .hero > *:nth-child(3) { animation-delay: 0.25s; }
+    .hero > *:nth-child(4) { animation-delay: 0.35s; }
+    .hero > *:nth-child(5) { animation-delay: 0.45s; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 640px) {
+      nav { padding: 0 20px; }
+      main { padding: 0 20px 60px; }
+      .hero { padding: 52px 0 48px; }
+      .hero h1 { font-size: 32px; }
+      .projects-grid,
+      .content-grid,
+      .outside-grid,
+      .about-grid { grid-template-columns: 1fr; }
+      footer { padding: 20px; flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#" class="nav-brand">akind<span>side</span></a>
+    <ul class="nav-links">
+      <li><a href="#projects">projects</a></li>
+      <li><a href="#content">content</a></li>
+      <li><a href="#outside">outside work</a></li>
+      <li><a href="#about">about</a></li>
+    </ul>
+  </nav>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-status">open to opportunities — cybersecurity &amp; networking</div>
+
+      <h1>Networks.<br>Packets.<br><em>Vulnerabilities.</em></h1>
+
+      <p class="hero-sub">
+        Cybersecurity student and networking engineer in training, based in Algeria.
+        I work on real projects, document what I learn, and teach it to others.
+        Some of it is public — some isn't.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">view projects ↓</a>
+        <a href="YOUR_CV_PDF_LINK_HERE" target="_blank" rel="noopener" class="btn btn-ghost">download CV ↗</a>
+        <a href="https://github.com/akindside" target="_blank" rel="noopener" class="btn btn-ghost">github ↗</a>
+      </div>
+
+      <div class="skill-pills">
+        <span class="pill">nmap</span>
+        <span class="pill">wireshark</span>
+        <span class="pill">burp suite</span>
+        <span class="pill">theHarvester</span>
+        <span class="pill">amass</span>
+        <span class="pill">masscan</span>
+        <span class="pill">sublist3r</span>
+        <span class="pill">cisco IOS</span>
+        <span class="pill">OSINT</span>
+        <span class="pill">TCP/IP</span>
+        <span class="pill">VLANs</span>
+        <span class="pill">linux</span>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section" id="projects">
+      <div class="section-header">
+        <span class="section-num">01</span>
+        <h2 class="section-title">Projects</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="projects-grid">
+
+        <a href="https://github.com/akindside/networking-labs"
+           target="_blank" rel="noopener" class="project-card">
+          <div class="project-photo-wrap">
+            <div class="slide p1-s1 active"></div>
+            <div class="slide p1-s2"></div>
+            <div class="slide p1-s3"></div>
+            <div class="slide-dots">
+              <div class="slide-dot active"></div>
+              <div class="slide-dot"></div>
+              <div class="slide-dot"></div>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-card-top">
+              <span class="badge badge-net">NETWORKING</span>
+              <span class="project-arrow">↗</span>
+            </div>
+            <h3>Home lab topology</h3>
+            <p>Multi-VLAN network designed from scratch. Inter-VLAN routing, ACL rule sets, and live traffic monitoring.</p>
+            <div class="project-tags">
+              <span class="tag">cisco</span>
+              <span class="tag">vlans</span>
+              <span class="tag">acl</span>
+              <span class="tag">wireshark</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="https://github.com/akindside/cybersecurity-labs"
+           target="_blank" rel="noopener" class="project-card">
+          <div class="project-photo-wrap">
+            <div class="slide p2-s1 active"></div>
+            <div class="slide p2-s2"></div>
+            <div class="slide p2-s3"></div>
+            <div class="slide-dots">
+              <div class="slide-dot active"></div>
+              <div class="slide-dot"></div>
+              <div class="slide-dot"></div>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-card-top">
+              <span class="badge badge-sec">CYBERSECURITY</span>
+              <span class="project-arrow">↗</span>
+            </div>
+            <h3>CTF writeup series</h3>
+            <p>Documented pentesting challenges — full attack chains from recon through post-exploitation, structured for learning.</p>
+            <div class="project-tags">
+              <span class="tag">ctf</span>
+              <span class="tag">pentesting</span>
+              <span class="tag">writeups</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="https://github.com/akindside/networking-labs"
+           target="_blank" rel="noopener" class="project-card">
+          <div class="project-photo-wrap">
+            <div class="slide p3-s1 active"></div>
+            <div class="slide p3-s2"></div>
+            <div class="slide p3-s3"></div>
+            <div class="slide-dots">
+              <div class="slide-dot active"></div>
+              <div class="slide-dot"></div>
+              <div class="slide-dot"></div>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-card-top">
+              <span class="badge badge-net">NETWORKING</span>
+              <span class="project-arrow">↗</span>
+            </div>
+            <h3>Protocol analysis lab</h3>
+            <p>Wireshark sessions across HTTP, DNS, ARP, and TCP — each protocol dissected with annotated pcap files.</p>
+            <div class="project-tags">
+              <span class="tag">wireshark</span>
+              <span class="tag">dns</span>
+              <span class="tag">tcp</span>
+              <span class="tag">arp</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="https://github.com/akindside/cybersecurity-labs"
+           target="_blank" rel="noopener" class="project-card">
+          <div class="project-photo-wrap">
+            <div class="slide p4-s1 active"></div>
+            <div class="slide p4-s2"></div>
+            <div class="slide p4-s3"></div>
+            <div class="slide-dots">
+              <div class="slide-dot active"></div>
+              <div class="slide-dot"></div>
+              <div class="slide-dot"></div>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-card-top">
+              <span class="badge badge-sec">CYBERSECURITY</span>
+              <span class="project-arrow">↗</span>
+            </div>
+            <h3>Recon methodology</h3>
+            <p>Structured passive and active recon framework — theHarvester, Amass, Sublist3r — with a tool-selection decision tree.</p>
+            <div class="project-tags">
+              <span class="tag">osint</span>
+              <span class="tag">theHarvester</span>
+              <span class="tag">amass</span>
+              <span class="tag">recon</span>
+            </div>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- CONTENT -->
+    <section class="section" id="content">
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <h2 class="section-title">Content</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="content-grid">
+
+        <a href="https://youtube.com/@akindside" target="_blank" rel="noopener" class="content-card">
+          <div class="content-icon icon-yt">▶</div>
+          <h3>YouTube</h3>
+          <p>CS fundamentals and networking concepts explained clearly — aimed at Arabic-speaking students who want practical depth, not surface-level tutorials.</p>
+          <span class="content-link">youtube.com/@akindside ↗</span>
+        </a>
+
+        <div class="content-card" style="cursor:default;">
+          <div class="content-icon icon-pod">◎</div>
+          <h3>Podcast <span class="coming-soon">coming soon</span></h3>
+          <p>An audio series on Islamic teachings — rooted in the Sunnah, focused on clarity and consistency for everyday Muslim life.</p>
+          <span class="content-link" style="color:var(--white-15);">launching soon</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- OUTSIDE WORK -->
+    <section class="section" id="outside">
+      <div class="section-header">
+        <span class="section-num">03</span>
+        <h2 class="section-title">Outside work</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="outside-grid">
+
+        <div class="outside-card">
+          <div class="outside-icon icon-train">◈</div>
+          <h3>Physical training</h3>
+          <p>
+            I train three times a week — consistently, without skipping.
+            The gym teaches the same lesson as most hard technical problems:
+            progress is slow, visible only in hindsight, and entirely dependent
+            on showing up when you don't feel like it.
+          </p>
+        </div>
+
+        <div class="outside-card">
+          <div class="outside-icon icon-book">◇</div>
+          <h3>Reading</h3>
+          <p>
+            I read across two tracks — Islamic scholarship and technical literature.
+            The first keeps me grounded in what matters. The second keeps me sharp
+            in what I do. Both require slow, deliberate reading rather than
+            skimming for highlights.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <div class="section-header">
+        <span class="section-num">04</span>
+        <h2 class="section-title">About</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-cell">
+          <div class="about-cell-label">LOCATION</div>
+          <div class="about-cell-val">Algeria</div>
+        </div>
+        <div class="about-cell">
+          <div class="about-cell-label">FOCUS</div>
+          <div class="about-cell-val">Cybersecurity &amp; networking</div>
+        </div>
+        <div class="about-cell">
+          <div class="about-cell-label">AVAILABILITY</div>
+          <div class="about-cell-val">Open to opportunities</div>
+        </div>
+      </div>
+
+      <p class="about-bio">
+        Computer science student with a concentrated focus on network engineering
+        and penetration testing. I work on real labs and document what I learn —
+        some of it publicly on GitHub and YouTube, some of it still in progress.
+        What's here is representative of how I think and what I can do.
+        If you want to see more, reach out.
+      </p>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <span class="footer-brand">akind<span>side</span></span>
+    <div class="footer-links">
+      <a href="https://github.com/akindside" target="_blank" rel="noopener">github</a>
+      <a href="https://youtube.com/@akindside" target="_blank" rel="noopener">youtube</a>
+      <a href="YOUR_CV_PDF_LINK_HERE" target="_blank" rel="noopener">cv</a>
+      <a href="mailto:hello@akindside.dev">email</a>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.project-card').forEach(card => {
+      const slides = card.querySelectorAll('.slide');
+      const dots   = card.querySelectorAll('.slide-dot');
+      if (!slides.length) return;
+
+      let current = 0;
+      let timer   = null;
+
+      function goTo(n) {
+        slides[current].classList.remove('active');
+        dots[current] && dots[current].classList.remove('active');
+        current = (n + slides.length) % slides.length;
+        slides[current].classList.add('active');
+        dots[current] && dots[current].classList.add('active');
+      }
+
+      card.addEventListener('mouseenter', () => {
+        timer = setInterval(() => goTo(current + 1), 1200);
+      });
+
+      card.addEventListener('mouseleave', () => {
+        clearInterval(timer);
+        goTo(0);
+      });
+    });
+  </script>
+
+</body>
+</html>
